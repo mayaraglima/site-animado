@@ -1,0 +1,642 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =========================
+ ANIMAÇÃO INICIAL GSAP
+========================= */
+
+form input,
+#entrar {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+
+/* =========================
+ BODY
+========================= */
+
+body {
+  min-height: 100vh;
+
+  font-family: Arial, sans-serif;
+
+  background: #071a2b;
+
+  color: #ffffff;
+}
+
+
+/* =========================
+ PÁGINA
+========================= */
+
+.login-page {
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+
+/* =========================
+ LADO VISUAL
+========================= */
+
+.visual-side {
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  padding: 70px;
+
+  background:
+      radial-gradient(
+          circle at 20% 30%,
+          rgba(0, 200, 232, 0.20),
+          transparent 30%
+      ),
+      radial-gradient(
+          circle at 80% 75%,
+          rgba(0, 128, 190, 0.20),
+          transparent 35%
+      ),
+      linear-gradient(
+          135deg,
+          #071a2b,
+          #0a2940 55%,
+          #06384d
+      );
+}
+
+
+/* =========================
+ BRILHOS
+========================= */
+
+.glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(2px);
+
+  pointer-events: none;
+}
+
+
+.glow-one {
+  width: 320px;
+  height: 320px;
+
+  top: -100px;
+  right: -100px;
+
+  border: 1px solid rgba(103, 232, 249, 0.18);
+
+  box-shadow:
+      0 0 80px rgba(0, 200, 232, 0.12);
+}
+
+
+.glow-two {
+  width: 220px;
+  height: 220px;
+
+  bottom: -80px;
+  left: -70px;
+
+  border: 1px solid rgba(103, 232, 249, 0.12);
+
+  box-shadow:
+      0 0 70px rgba(0, 200, 232, 0.10);
+}
+
+
+/* =========================
+ CONTEÚDO VISUAL
+========================= */
+
+.visual-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 540px;
+}
+
+
+/* =========================
+ MARCA
+========================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 100px;
+}
+
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(103, 232, 249, 0.45);
+
+  border-radius: 12px;
+
+  background: rgba(0, 200, 232, 0.08);
+
+  color: #67e8f9;
+
+  font-size: 20px;
+  font-weight: bold;
+}
+
+
+.brand span {
+  color: #ffffff;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+}
+
+
+/* =========================
+ TEXTO
+========================= */
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: #67e8f9;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+}
+
+
+.visual-text h1 {
+  max-width: 500px;
+
+  margin-bottom: 25px;
+
+  color: #ffffff;
+
+  font-size: clamp(45px, 5vw, 72px);
+
+  line-height: 0.98;
+
+  letter-spacing: -3px;
+}
+
+
+.visual-text h1 span {
+  display: block;
+
+  color: #67e8f9;
+}
+
+
+.visual-text p {
+  max-width: 420px;
+
+  color: #a9c3d1;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================
+ LINHA
+========================= */
+
+.visual-line {
+  width: 80px;
+  height: 2px;
+
+  margin: 45px 0 25px;
+
+  background: #00c8e8;
+
+  box-shadow:
+      0 0 15px rgba(0, 200, 232, 0.5);
+}
+
+
+/* =========================
+ STATUS
+========================= */
+
+.status {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #8eabb9;
+
+  font-size: 13px;
+}
+
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #67e8f9;
+
+  box-shadow:
+      0 0 12px rgba(103, 232, 249, 0.8);
+}
+
+
+/* =========================
+ LADO DO FORMULÁRIO
+========================= */
+
+.form-side {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 50px;
+
+  background: #f3f8fa;
+}
+
+
+/* =========================
+ CARD
+========================= */
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+
+  padding: 48px;
+
+  border: 1px solid #dcebef;
+
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+      0 25px 70px rgba(8, 53, 75, 0.12);
+}
+
+
+/* =========================
+ CABEÇALHO
+========================= */
+
+.card-header {
+  margin-bottom: 35px;
+}
+
+
+.welcome {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #00a8c5;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+.card-header h2 {
+  margin-bottom: 10px;
+
+  color: #102b3d;
+
+  font-size: 30px;
+
+  line-height: 1.2;
+}
+
+
+.card-header p {
+  color: #78909c;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+ FORM
+========================= */
+
+form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+
+/* =========================
+ INPUT GROUP
+========================= */
+
+.input-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.input-group label {
+  color: #284252;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+/* =========================
+ INPUT WRAPPER
+========================= */
+
+.input-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+
+.input-icon {
+  position: absolute;
+
+  left: 16px;
+
+  color: #7fa5b4;
+
+  font-size: 15px;
+
+  z-index: 1;
+}
+
+
+/* =========================
+ INPUT
+========================= */
+
+input {
+  width: 100%;
+
+  padding: 15px 16px 15px 43px;
+
+  border: 1px solid #d8e6eb;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  background: #f7fafb;
+
+  color: #173447;
+
+  font-size: 14px;
+
+  transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+}
+
+
+input::placeholder {
+  color: #9bb0ba;
+}
+
+
+/* =========================
+ FOCO
+========================= */
+
+input:focus {
+  transform: scale(1.04);
+
+  border-color: #00b8d4;
+
+  background: #ffffff;
+
+  box-shadow:
+      0 0 0 4px rgba(0, 184, 212, 0.10);
+}
+
+
+/* =========================
+ BOTÃO
+========================= */
+
+button {
+  width: 100%;
+
+  min-height: 54px;
+
+  margin-top: 4px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background:
+      linear-gradient(
+          135deg,
+          #00aeca,
+          #087fa5
+      );
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow:
+      0 12px 25px rgba(0, 142, 174, 0.24);
+
+  transition:
+      filter 0.3s ease,
+      box-shadow 0.3s ease;
+}
+
+
+button:hover {
+  filter: brightness(1.08);
+
+  box-shadow:
+      0 16px 30px rgba(0, 142, 174, 0.32);
+}
+
+
+/* =========================
+ LOADING
+========================= */
+
+button.loading {
+  opacity: 0.85;
+  cursor: wait;
+  position: relative;
+  overflow: hidden;
+}
+
+button.loading::after {
+  content: "";
+
+  position: absolute;
+
+  width: 70px;
+  height: 3px;
+
+  bottom: 0;
+  left: -70px;
+
+  background: #67e8f9;
+
+  box-shadow: 0 0 10px #67e8f9;
+
+  animation: loadingBar 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingBar {
+
+  0% {
+      left: -70px;
+  }
+
+  50% {
+      left: 100%;
+  }
+
+  100% {
+      left: -70px;
+  }
+
+}
+
+
+/* =========================
+ RODAPÉ
+========================= */
+
+.card-footer {
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #e5eef1;
+
+  text-align: center;
+
+  color: #9aadb5;
+
+  font-size: 11px;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================
+ RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
+
+  .login-page {
+      grid-template-columns: 1fr;
+  }
+
+  .visual-side {
+      min-height: 400px;
+
+      padding: 45px;
+  }
+
+  .brand {
+      margin-bottom: 55px;
+  }
+
+  .visual-text h1 {
+      font-size: 52px;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  .visual-side {
+      min-height: 330px;
+
+      padding: 30px;
+  }
+
+  .visual-text h1 {
+      font-size: 40px;
+
+      letter-spacing: -2px;
+  }
+
+  .visual-text p {
+      font-size: 14px;
+  }
+
+  .form-side {
+      padding: 25px 18px;
+  }
+
+  .login-card {
+      padding: 32px 24px;
+  }
+
+}
